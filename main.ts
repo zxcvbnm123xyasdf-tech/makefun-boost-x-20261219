@@ -13,6 +13,6 @@ for (const p of data.posts) {
   }
 }
 mkdirSync("/output", { recursive: true });
-const posts = [...new Set(data.posts)];
+const posts = [...new Set(data.posts as string[])].slice(0, 4);
 writeFileSync("/output/POSTS.json", JSON.stringify({ posts }, null, 2) + "\n");
 console.log("boost-x-20261219: wrote", posts.length, "posts to /output/POSTS.json");
